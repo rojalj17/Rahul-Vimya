@@ -534,6 +534,12 @@ a { color: var(--burgundy); }
     window.scrollTo(0, 0);
   }
   openBtn.addEventListener('click', function () {
+  const music = document.getElementById('weddingMusic');
+
+music.volume = 0.6;
+music.play().catch(error => {
+    console.log("Music playback failed:", error);
+});
     window.scrollTo(0, 0);
     if (reduce) { startReveals(); finish(); return; }
     gate.classList.add('opening');
@@ -577,5 +583,9 @@ a { color: var(--burgundy); }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
 })();
 </script>
+
+<audio id="weddingMusic" loop preload="auto">
+  <source src="music/Thudakam Mangalyam  Bangalore Days Wedding Song  NivinPauly, Dulquar Salman, Fahad Fazil, Nazriya.mp3" type="audio/mpeg">
+</audio>
 
 </body></html>
